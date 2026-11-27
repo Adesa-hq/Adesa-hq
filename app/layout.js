@@ -5,6 +5,7 @@ import { constructMetadata } from "@/lib/seo";
 import { Header } from "@/components/layout/heading";
 import { Footer } from "@/components/layout/footer";
 import AppShell from "./AppShell";
+import PageChrome from "./PageChrome";
 import { StructuredData } from "@/components/seo/structured-data";
 import { siteConfig } from "@/config/site";
 import { Analytics } from "@vercel/analytics/next";
@@ -101,6 +102,7 @@ export default function RootLayout({ children }) {
         )}
       >
         <a href="#main-content" className="fixed left-4 top-4 z-[var(--layer-modal)] -translate-y-24 rounded-full bg-gold-400 px-5 py-3 text-sm font-semibold text-adesa-950 transition-transform focus:translate-y-0">Skip to content</a>
+        <PageChrome campaignContent={children}>
         <FirstVisitIntro />
         <StructuredData />
         <AppShell>
@@ -112,6 +114,7 @@ export default function RootLayout({ children }) {
         </AppShell>
         <BackToTop />
         {process.env.VERCEL ? <Analytics /> : null}
+        </PageChrome>
       </body>
     </html>
   );
