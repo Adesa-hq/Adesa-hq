@@ -51,6 +51,12 @@ const games = [
 ];
 const faces = [Flame, Radio, Wrench, Building2, Zap, Megaphone];
 const colours = ["#e5b94e", "#62c5e9", "#f18c53", "#9bc6b6", "#c6bcf3"];
+const businessNames = {
+  ENERGY: "ADESA Energy",
+  MEDIA: "ADESA Media",
+  SERVICES: "ADESA Solutions",
+  GENERAL: "ADESA",
+};
 async function api(path, body) {
   const response = await fetch(`/api/campaign/${path}`, {
     method: body === undefined ? "GET" : "POST",
@@ -297,7 +303,7 @@ function Voucher({ voucher, demo, celebrating }) {
           <span>
             {reward.business === "GENERAL"
               ? "EVENT COLLECTION"
-              : `ADESA ${reward.business}`}
+              : businessNames[reward.business]}
           </span>
         </div>
         <h3>{reward.name}</h3>
@@ -571,7 +577,7 @@ export default function Campaign({ slug }) {
               <Radio size={17} /> MEDIA
             </span>
             <span>
-              <Wrench size={17} /> SERVICES
+              <Wrench size={17} /> SOLUTIONS
             </span>
           </div>
           <div className="pc-promise">
@@ -719,7 +725,7 @@ export default function Campaign({ slug }) {
                       <option value="ALL">All participating businesses</option>
                       <option value="ENERGY">ADESA Energy</option>
                       <option value="MEDIA">ADESA Media</option>
-                      <option value="SERVICES">ADESA Services</option>
+                      <option value="SERVICES">{businessNames.SERVICES}</option>
                     </select>
                   </label>
                   <details className="pc-terms">
@@ -838,7 +844,7 @@ export default function Campaign({ slug }) {
                     }
                   >
                     <span>
-                      ADESA {p.business} · {p.category}
+                      {businessNames[p.business]} · {p.category}
                     </span>
                     <strong>{p.name}</strong>
                     <ArrowRight size={18} />
@@ -894,7 +900,7 @@ export default function Campaign({ slug }) {
                             (face !== null && !wrongClosed) ||
                             clock + offset < attempt.lockUntil
                           }
-                          aria-label={`Tile ${i + 1}${Icon ? `, ${["Energy gas", "Media broadcasting", "Services tools", "Built environment", "Energy power", "Media campaigns"][face]}` : ", closed"}`}
+                          aria-label={`Tile ${i + 1}${Icon ? `, ${["Energy gas", "Media broadcasting", "Solutions tools", "Built environment", "Energy power", "Media campaigns"][face]}` : ", closed"}`}
                           onClick={() => action({ type: "flip", index: i })}
                         >
                           <span className="pc-tile-back">
