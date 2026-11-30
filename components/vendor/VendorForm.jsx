@@ -156,6 +156,7 @@ export default function VendorForm({ site }) {
         const result = token
           ? await api("open", { token, correction: fragment.has("request") })
           : await api("session");
+        if (!token && result.invitationRequired === true) return;
         const c = result.context || result;
         setContext(c);
         if (c.prefill)
