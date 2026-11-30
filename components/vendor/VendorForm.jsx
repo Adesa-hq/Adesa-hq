@@ -19,7 +19,7 @@ const steps = [
   "Business Information",
   "Goods and Services",
   "Banking and Compliance",
-  "Declaration and Signature",
+  "Data Protection and Declaration",
 ];
 const empty = {
   businessName: "",
@@ -48,13 +48,9 @@ const empty = {
   bankFormatDetails: "",
   conflict: "",
   conflictDetails: "",
-  signatoryName: "",
-  signatoryPosition: "",
   declarationDate: "",
-  signatureMethod: "",
-  signatureStyle: "",
   declarationAccepted: false,
-  signatureConsent: false,
+  dataProtectionConsent: false,
 };
 const brand = {
   HOLDINGS: {
@@ -98,11 +94,7 @@ const fields = {
   bankFormatDetails: "Alternative account format details",
   conflict: "Conflict of interest declared",
   conflictDetails: "Conflict of interest details",
-  signatoryName: "Authorised signatory",
-  signatoryPosition: "Signatory position",
   declarationDate: "Declaration date",
-  signatureMethod: "Signature method",
-  signatureStyle: "Signature style",
 };
 function Field({ label, required, children, hint }) {
   return (
@@ -127,8 +119,6 @@ export default function VendorForm({ site }) {
     [status, setStatus] = useState(""),
     [receipt, setReceipt] = useState(null),
     [documents, setDocuments] = useState([]),
-    [signature, setSignature] = useState(null),
-    [signaturePreview, setSignaturePreview] = useState(""),
     [category, setCategory] = useState("CAC certificate");
   const form = useRef(null),
     urls = useRef([]),
@@ -164,17 +154,11 @@ export default function VendorForm({ site }) {
             ...empty,
             ...c.prefill,
             declarationAccepted: false,
-            signatureConsent: false,
-            signatureMethod: "",
-            signatureStyle: "",
+            dataProtectionConsent: false,
           });
         setDocuments(
           (c.documents || []).filter((d) => d.category !== "SIGNATURE"),
         );
-        const uploaded = (c.documents || []).find(
-          (d) => d.category === "SIGNATURE",
-        );
-        if (uploaded) setSignature(uploaded);
         if (c.receipt) setReceipt(c.receipt);
         if (token)
           window.history.replaceState({}, "", window.location.pathname);
@@ -266,16 +250,10 @@ export default function VendorForm({ site }) {
     }
   }
   async function upload(file, kind) {
-    const max = kind === "SIGNATURE" ? 2 : 10;
-    if (file.size > max * 1024 * 1024)
-      throw new Error(`Files must be ${max} MB or smaller.`);
-    if (
-      !["application/pdf", "image/png", "image/jpeg"].includes(file.type) ||
-      (kind === "SIGNATURE" && !["image/png", "image/jpeg"].includes(file.type))
-    )
-      throw new Error(
-        "Use a PDF, PNG or JPG document; signatures must be PNG or JPG.",
-      );
+    if (file.size > 10 * 1024 * 1024)
+      throw new Error("Files must be 10 MB or smaller.");
+    if (!["application/pdf", "image/png", "image/jpeg"].includes(file.type))
+      throw new Error("Use a PDF, PNG or JPG document.");
     const start = await api("uploads", {
       category: kind,
       filename: file.name,
@@ -333,19 +311,6 @@ export default function VendorForm({ site }) {
       }
     });
   }
-  function addSignature(e) {
-    const file = e.target.files?.[0];
-    e.target.value = "";
-    if (!file) return;
-    work(async () => {
-      if (signature) await api(`uploads/${signature.id}/remove`, {});
-      setSignature(null);
-      setSignaturePreview("");
-      const d = await upload(file, "SIGNATURE");
-      setSignature(d);
-      setSignaturePreview(d.preview);
-    });
-  }
   function next() {
     setError("");
     const section = form.current.querySelector("[data-step]:not([hidden])");
@@ -368,18 +333,6 @@ export default function VendorForm({ site }) {
       }
     }
     if (step === 3) {
-      if (
-        !data.declarationAccepted ||
-        !data.signatureConsent ||
-        !data.signatureMethod ||
-        (data.signatureMethod === "TYPED" && !data.signatureStyle) ||
-        (data.signatureMethod === "UPLOADED" && !signature)
-      ) {
-        setError(
-          "Accept the declaration and signature consent, then select or upload your signature.",
-        );
-        return;
-      }
       setReview(true);
     } else setStep(step + 1);
   }
@@ -453,7 +406,7 @@ export default function VendorForm({ site }) {
                         "Tell us who you are",
                         "Show what you offer",
                         "Provide your credentials",
-                        "Review and sign",
+                        "Review and submit",
                       ][i]
                     }
                   </small>
@@ -538,7 +491,7 @@ export default function VendorForm({ site }) {
                   <strong>Additional information requested</strong>
                   <p>{context.request}</p>
                   <small>
-                    Changes create a new signed revision. The previous
+                    Changes create a new revision. The previous
                     application stays on record.
                   </small>
                 </div>
@@ -548,8 +501,7 @@ export default function VendorForm({ site }) {
                   <span className="vf-kicker">ONE FINAL CHECK</span>
                   <h2 tabIndex={-1}>Review your application</h2>
                   <p>
-                    Check your answers and signature carefully. Your signed
-                    submission will be preserved.
+                    Check your answers carefully. Your submission will be preserved.
                   </p>
                   <dl className="vf-review">
                     {Object.entries(fields).map(([key, label]) => (
@@ -573,25 +525,8 @@ export default function VendorForm({ site }) {
                   ) : (
                     <p>Not provided</p>
                   )}
-                  <h3>Selected signature</h3>
-                  {data.signatureMethod === "TYPED" ? (
-                    <div
-                      className={`vf-signature vf-sign-${data.signatureStyle.toLowerCase()}`}
-                    >
-                      {data.signatoryName}
-                    </div>
-                  ) : signaturePreview ? (
-                    <Image unoptimized
-                      className="vf-signature-image" width={600} height={200}
-                      src={signaturePreview}
-                      alt="Selected uploaded signature"
-                    />
-                  ) : (
-                    <p>Uploaded signature: {signature?.filename}</p>
-                  )}
                   <p className="vf-small">
-                    Declaration and electronic signature consent: explicitly
-                    accepted.
+                    Privacy Notice acknowledged and declaration accepted.
                   </p>
                   <div className="vf-actions">
                     <button
@@ -606,7 +541,7 @@ export default function VendorForm({ site }) {
                       onClick={submit}
                       disabled={busy}
                     >
-                      {busy ? "Submitting…" : "Submit signed application"}
+                      {busy ? "Submitting…" : "Submit application"}
                     </button>
                   </div>
                 </>
@@ -809,8 +744,19 @@ export default function VendorForm({ site }) {
                     </p>
                   </div>
                   <div data-step="3" hidden={step !== 3} className="vf-step">
-                    <h3>Data protection notice</h3>
+                    <h3>Privacy Notice</h3>
                     <p className="vf-legal">{context.privacy}</p>
+                    <label className="vf-consent">
+                      <input
+                        type="checkbox"
+                        required
+                        checked={data.dataProtectionConsent}
+                        onChange={(e) =>
+                          put("dataProtectionConsent", e.target.checked)
+                        }
+                      />
+                      <span>{context.dataProtectionConsentWording} <b>*</b></span>
+                    </label>
                     <h3>Declaration</h3>
                     <p className="vf-legal">{context.declaration}</p>
                     <label className="vf-consent">
@@ -824,133 +770,7 @@ export default function VendorForm({ site }) {
                       />
                       I accept the declaration above. <b>*</b>
                     </label>
-                    <div className="vf-grid">
-                      {input("signatoryName", true)}
-                      {input("signatoryPosition", true)}
-                    </div>
                     {input("declarationDate", true, "date")}
-                    <h3>Electronic signature consent</h3>
-                    <label className="vf-consent">
-                      <input
-                        type="checkbox"
-                        required
-                        checked={data.signatureConsent}
-                        onChange={(e) =>
-                          put("signatureConsent", e.target.checked)
-                        }
-                      />
-                      <span>
-                        {context.consent} <b>*</b>
-                      </span>
-                    </label>
-                    <fieldset className="vf-radio">
-                      <legend>
-                        Signature method <b>*</b>
-                      </legend>
-                      <label>
-                        <input
-                          type="radio"
-                          name="signatureMethod"
-                          checked={data.signatureMethod === "TYPED"}
-                          onChange={() => put("signatureMethod", "TYPED")}
-                        />
-                        Type and generate
-                      </label>
-                      <label>
-                        <input
-                          type="radio"
-                          name="signatureMethod"
-                          checked={data.signatureMethod === "UPLOADED"}
-                          onChange={() => put("signatureMethod", "UPLOADED")}
-                        />
-                        Upload a signature
-                      </label>
-                    </fieldset>
-                    {!data.signatureConsent ? (
-                      <p className="vf-callout">
-                        Provide your explicit signature consent above to enable
-                        signature previews.
-                      </p>
-                    ) : data.signatureMethod === "TYPED" ? (
-                      <>
-                        <p>
-                          Select your preferred signature style. The preview
-                          updates as you edit your signatory name.
-                        </p>
-                        <div className="vf-signature-options">
-                          {["CLASSIC", "FLOW", "BOLD"].map((style) => (
-                            <button
-                              type="button"
-                              key={style}
-                              aria-pressed={data.signatureStyle === style}
-                              className={
-                                data.signatureStyle === style ? "selected" : ""
-                              }
-                              onClick={() => put("signatureStyle", style)}
-                            >
-                              <span
-                                className={`vf-signature vf-sign-${style.toLowerCase()}`}
-                              >
-                                {data.signatoryName || "Your name"}
-                              </span>
-                              <small>
-                                {style === "CLASSIC"
-                                  ? "Classic script"
-                                  : style === "FLOW"
-                                    ? "Flowing script"
-                                    : "Bold flourish"}
-                              </small>
-                            </button>
-                          ))}
-                        </div>
-                        <p className="vf-small">
-                          This is a visual representation of your typed name,
-                          not a verified handwritten signature.
-                        </p>
-                      </>
-                    ) : data.signatureMethod === "UPLOADED" ? (
-                      <div className="vf-upload-zone">
-                        <label className="vf-file-button">
-                          Choose PNG or JPG signature
-                          <input
-                            type="file"
-                            accept="image/png,image/jpeg"
-                            disabled={busy}
-                            onChange={addSignature}
-                          />
-                        </label>
-                        <small>
-                          Maximum 2 MB. Your original proportions are preserved.
-                        </small>
-                        {signaturePreview && (
-                          <Image unoptimized
-                            src={signaturePreview}
-                            alt="Uploaded signature preview"
-                            className="vf-signature-image" width={600} height={200}
-                          />
-                        )}
-                        {signature && (
-                          <>
-                            <p>{signature.filename}</p>
-                            <button
-                              disabled={busy}
-                              onClick={() =>
-                                work(async () => {
-                                  await api(
-                                    `uploads/${signature.id}/remove`,
-                                    {},
-                                  );
-                                  setSignature(null);
-                                  setSignaturePreview("");
-                                })
-                              }
-                            >
-                              Remove signature
-                            </button>
-                          </>
-                        )}
-                      </div>
-                    ) : null}
                   </div>
                   <div className="vf-actions">
                     {step > 0 && (
