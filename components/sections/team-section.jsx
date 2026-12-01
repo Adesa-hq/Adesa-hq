@@ -10,7 +10,7 @@ const REVEAL_AND_HOLD_MS = 860;
 const team = [
   { id: "oluwafemi-adeleye", name: "Oluwafemi Adeleye", title: "Group Managing Director", image: "/assets/team/oluwafemi-adeleye-c26b3948d3.jpg", position: "50% 25%" },
   { id: "blessing-gbadeyan", name: "Blessing Gbadeyan", title: "Group Chief Operating Officer", image: "/assets/team/blessing-gbadeyan.png", position: "50% 25%" },
-  { id: "osasenaga-aigiomwan", name: "Osasenaga Aigiomwan", title: "Group Human Resources Manager", image: "/assets/team/osasenaga-aigiomwan.jpg", position: "50% 20%" },
+  { id: "ridwan-mudathir", name: "Ridwan Mudathir", title: "Group Human Resources Manager", image: "/assets/team/ridwan-mudathir.jpg", position: "50% 20%" },
   { id: "anthonia-dike", name: "Anthonia Dike", title: "Group Brand Manager", image: "/assets/team/anthonia-dike.jpg", position: "50% 20%" },
   { id: "mercy-agbo", name: "Mercy Agbo", title: "Group Financial Officer", image: "/assets/team/mercy-agbo.jpg", position: "50% 25%" },
   { id: "christian-samuel", name: "Christian Samuel", title: "Group IT Support Executive / Software Engineer", image: "/assets/team/christian-samuel.png", position: "50% 22%" },
