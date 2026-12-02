@@ -106,26 +106,20 @@ try {
     .getByLabel("I accept the declaration above.", { exact: false })
     .check();
   await page
-    .getByLabel("Authorised signatory", { exact: false })
-    .fill("Demo Signatory");
-  await page.getByLabel("Signatory position").fill("Director");
-  await page
     .getByLabel("Declaration date")
     .fill(new Date().toISOString().slice(0, 10));
-  await page
-    .getByLabel(
-      "I consent to the use of my selected or uploaded electronic signature",
-      { exact: false },
-    )
-    .check();
-  await page.getByLabel("Type and generate", { exact: true }).check();
-  await page.locator(".vf-signature-options button").first().click();
+  const consent = page.getByLabel(/I have read and understood the Privacy Notice/);
+  await expect(consent).not.toBeChecked();
+  await page.getByRole("button", { name: /Review application/i }).click();
+  await expect(page.getByRole("heading", { name: "Review your application" })).toHaveCount(0);
+  await consent.check();
+  await expect(page.getByText("Signature method", { exact: false })).toHaveCount(0);
   await page.screenshot({
-    path: path.join(output, "signature-mobile.png"),
+    path: path.join(output, "data-protection-mobile.png"),
     fullPage: true,
   });
   await page.getByRole("button", { name: /Review application/i }).click();
-  await page.getByRole("button", { name: "Submit signed application" }).click();
+  await page.getByRole("button", { name: "Submit application" }).click();
   await expect(
     page.getByText("Submission does not constitute vendor approval.", {
       exact: false,
@@ -190,7 +184,7 @@ try {
     invalid.getByLabel("Registered business name"),
   ).not.toBeVisible();
   console.log(
-    "PASS: demo-only registration, upload, explicit signature consent, submission, private PDF, ADMIN dashboard, HR/employee API denial, revoked link and mobile overflow. Screenshots: " +
+    "PASS: demo-only registration, upload, explicit Privacy Notice acknowledgement, submission, private PDF, ADMIN dashboard, HR/employee API denial, revoked link and mobile overflow. Screenshots: " +
       output,
   );
 } finally {

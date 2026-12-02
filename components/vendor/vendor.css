@@ -1,8 +1,3 @@
-@font-face {
-  font-family: AdesaSignature;
-  src: url("/vendor-assets/signature.otf") format("opentype");
-  font-display: swap;
-}
 .vf-page {
   --vf-navy: #11243f;
   --vf-muted: #66778b;
@@ -315,6 +310,7 @@
   font-size: 11px;
   margin: 0;
   line-height: 1.85;
+  white-space: pre-line;
 }
 .vf-consent {
   display: flex;
@@ -429,54 +425,6 @@
   background: #fff;
   color: #183850;
   border-color: #c8d6e1;
-}
-.vf-signature {
-  font-family: AdesaSignature, cursive;
-  font-size: clamp(29px, 3.2vw, 45px);
-  font-weight: 400;
-  line-height: 1.8;
-  overflow-wrap: anywhere;
-  color: #11243f;
-}
-.vf-sign-flow {
-  font-style: italic;
-  transform: skewX(-8deg);
-  letter-spacing: 0.6px;
-}
-.vf-sign-bold {
-  font-weight: 700;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 7px;
-}
-.vf-signature-options {
-  display: grid;
-  gap: 12px;
-}
-.vf-signature-options button {
-  display: grid;
-  background: #fbfcfe;
-  border: 1px solid #d5e0e9;
-  border-radius: 11px;
-  padding: 12px 22px;
-  min-height: 115px;
-}
-.vf-signature-options .selected {
-  border: 2px solid var(--vf-accent);
-  background: #fffef9;
-}
-.vf-signature-options small {
-  font-size: 9px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #71869a;
-}
-.vf-signature-image {
-  max-width: 100%;
-  max-height: 150px;
-  object-fit: contain;
-  display: block;
-  margin: 15px auto;
 }
 .vf-review {
   display: grid;
@@ -679,9 +627,6 @@
   .vf-actions button {
     flex: 1;
     padding: 13px;
-  }
-  .vf-signature {
-    font-size: 39px;
   }
   .vf-upload-zone {
     padding: 17px;
