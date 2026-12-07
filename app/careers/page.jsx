@@ -1,3 +1,4 @@
+import PublicCareers from "@/components/careers/PublicCareers";
 import HeroSection from "@/components/sections/career/hero-section";
 import CareerEditorialSections from "@/components/sections/career/editorial-sections";
 import { buildWebPageJsonLd, constructMetadata } from "@/lib/seo";
@@ -26,6 +27,7 @@ export default function CareerPage() {
       <PageJsonLd data={careersJsonLd} />
       <HeroSection />
       <CareerEditorialSections />
+      {process.env.RECRUITMENT_ENABLED === "true" && <PublicCareers />}
     </main>
   );
 }

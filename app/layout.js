@@ -1,3 +1,4 @@
+import CareersChrome from "./CareersChrome";
 import localFont from "next/font/local";
 import "./globals.css";
 import { cn } from "@/lib/utils";
@@ -102,6 +103,7 @@ export default function RootLayout({ children }) {
         )}
       >
         <a href="#main-content" className="fixed left-4 top-4 z-[var(--layer-modal)] -translate-y-24 rounded-full bg-gold-400 px-5 py-3 text-sm font-semibold text-adesa-950 transition-transform focus:translate-y-0">Skip to content</a>
+        <CareersChrome publicContent={children}>
         <PageChrome campaignContent={children}>
         <FirstVisitIntro />
         <StructuredData />
@@ -115,6 +117,7 @@ export default function RootLayout({ children }) {
         <BackToTop />
         {process.env.VERCEL ? <Analytics /> : null}
         </PageChrome>
+        </CareersChrome>
       </body>
     </html>
   );

@@ -1,0 +1,219 @@
+.adesa-careers {
+  --careers-bg: var(--color-adesa-950, #050912);
+  --careers-text: var(--color-adesa-100, #ebeff6);
+  --careers-surface: var(--color-adesa-850, #0e1728);
+  --careers-accent: var(--color-gold-400, #d7a638);
+  --careers-on-accent: #171105;
+  --careers-body-font: var(--font-inter, Inter), system-ui, sans-serif;
+  --careers-heading-font: var(--font-playfair, "Playfair Display"), Georgia, serif;
+  --careers-muted: color-mix(in srgb, var(--careers-text) 77%, var(--careers-bg));
+  --careers-border: color-mix(in srgb, var(--careers-text) 23%, var(--careers-surface));
+  --careers-field: color-mix(in srgb, var(--careers-surface) 78%, var(--careers-bg));
+  padding: clamp(3rem, 7vw, 5.5rem) max(5%, calc((100% - 1120px) / 2));
+  background: var(--careers-bg);
+  color: var(--careers-text);
+  font-family: var(--careers-body-font);
+}
+.adesa-careers[data-site="energy"] {
+  --careers-bg: var(--background, #060b17);
+  --careers-text: var(--foreground, #f8fafc);
+  --careers-surface: var(--card-bg, #111d40);
+  --careers-accent: var(--burnt-orange, #f37621);
+  --careers-on-accent: #221307;
+  --careers-body-font: var(--font-sans, "Plus Jakarta Sans"), system-ui, sans-serif;
+  --careers-heading-font: var(--font-heading, "Space Grotesk"), system-ui, sans-serif;
+}
+.adesa-careers[data-site="media"] {
+  --careers-bg: var(--background, #f6efea);
+  --careers-text: var(--foreground, #151e47);
+  --careers-surface: var(--brand-surface-light, #fff);
+  --careers-accent: var(--brand-orange, #ffa205);
+  --careers-on-accent: #211602;
+  --careers-body-font: var(--font-body, Inter), system-ui, sans-serif;
+  --careers-heading-font: var(--font-heading, Sora), system-ui, sans-serif;
+}
+.adesa-careers.is-application {
+  min-height: 100svh;
+}
+.adesa-careers header {
+  margin-bottom: 2rem;
+  max-width: 800px;
+}
+.adesa-careers header img {
+  width: 110px;
+  height: 80px;
+  object-fit: contain;
+  object-position: left center;
+  display: block;
+  margin-bottom: 1.25rem;
+}
+.adesa-careers header > span {
+  font: 650 .703rem/1.5 var(--careers-body-font);
+  letter-spacing: .12em;
+  color: var(--careers-muted);
+}
+.adesa-careers :is(h2, h3, h4) {
+  font-family: var(--careers-heading-font);
+  color: var(--careers-text);
+}
+.adesa-careers h2 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 650;
+  line-height: 1.12;
+  letter-spacing: -.035em;
+  margin: .8rem 0;
+}
+.adesa-careers h3 {
+  font-size: clamp(1.25rem, 3vw, 1.55rem);
+  font-weight: 650;
+  line-height: 1.25;
+  margin: .6rem 0;
+}
+.adesa-careers h4 {
+  font-size: 1.06rem;
+  font-weight: 650;
+  margin: 1.25rem 0 .5rem;
+}
+.adesa-careers p {
+  line-height: 1.7;
+}
+.careers-filters,
+.careers-grid,
+.careers-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.adesa-careers label {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  font: 550 .875rem/1.5 var(--careers-body-font);
+  margin: .9rem 0;
+}
+.adesa-careers :is(input, select, textarea) {
+  font: 400 1rem/1.5 var(--careers-body-font);
+  padding: .75rem;
+  background: var(--careers-field);
+  border: 1px solid var(--careers-border);
+  border-radius: .5rem;
+  width: 100%;
+  min-width: 0;
+  color: var(--careers-text);
+}
+.adesa-careers input[type="checkbox"] {
+  accent-color: var(--careers-accent);
+}
+.adesa-careers textarea {
+  min-height: 8.75rem;
+}
+.careers-list {
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+.careers-job,
+.careers-form,
+.careers-receipt {
+  border: 1px solid var(--careers-border);
+  border-radius: .95rem;
+  background: var(--careers-surface);
+  padding: clamp(1.25rem, 4vw, 1.9rem);
+  margin: 1.35rem 0;
+}
+.careers-list .careers-job {
+  margin: 0;
+}
+.careers-job small,
+.careers-upload small,
+.careers-privacy {
+  color: var(--careers-muted);
+}
+.careers-prose {
+  white-space: pre-wrap;
+}
+.careers-apply,
+.careers-form > button,
+.careers-back {
+  display: inline-flex;
+  gap: .65rem;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border-radius: .5rem;
+  font: 650 .875rem/1.4 var(--careers-body-font);
+  text-decoration: none;
+}
+.careers-apply,
+.careers-form > button {
+  background: var(--careers-accent);
+  color: var(--careers-on-accent);
+  padding: .7rem 1.15rem;
+  margin-top: .95rem;
+}
+.careers-back {
+  padding: .5rem .85rem;
+  border: 1px solid var(--careers-border);
+  background: var(--careers-surface);
+  color: var(--careers-text);
+}
+.careers-back span {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+.careers-back:hover {
+  border-color: var(--careers-accent);
+  background: var(--careers-field);
+}
+.careers-form > button:disabled {
+  opacity: .55;
+}
+.careers-upload {
+  border: 1px dashed var(--careers-border);
+  border-radius: .65rem;
+  padding: 1rem;
+  background: var(--careers-field);
+}
+.careers-upload small,
+.careers-privacy {
+  font-size: .8125rem;
+}
+.adesa-careers .careers-consent {
+  flex-direction: row;
+  align-items: flex-start;
+}
+.careers-consent input {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.careers-honeypot {
+  position: absolute;
+  left: -10000px;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+}
+.careers-error {
+  background: #fff1f2;
+  border: 1px solid #efb1b8;
+  border-radius: .5rem;
+  padding: 1rem;
+  color: #8c2634;
+}
+.careers-receipt strong {
+  display: block;
+  font-size: 1.5rem;
+  letter-spacing: .04em;
+  margin: 1.25rem 0;
+}
+.adesa-careers :focus-visible {
+  outline: 2px solid var(--careers-text);
+  outline-offset: 3px;
+}
+@media (max-width: 650px) {
+  .careers-filters,
+  .careers-grid,
+  .careers-list {
+    grid-template-columns: 1fr;
+  }
+}
