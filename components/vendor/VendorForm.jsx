@@ -60,7 +60,7 @@ const brand = {
   },
   ENERGY: { name: "ADESA Energy", logo: "energy.png", accent: "#db8038" },
   MEDIA: { name: "ADESA Media", logo: "media.png", accent: "#2098b6" },
-  SERVICES: { name: "ADESA Services", logo: null, accent: "#3c75bf" },
+  SERVICES: { name: "ADESA Solutions", logo: null, accent: "#3c75bf" },
   DISTRIBUTION: {
     name: "ADESA Distribution",
     logo: "distribution.png",
@@ -362,7 +362,7 @@ export default function VendorForm({ site }) {
             />
           ) : (
             <strong>
-              ADESA <span>Services</span>
+              ADESA <span>Solutions</span>
             </strong>
           )}
           <span>VENDOR ACQUISITION</span>
@@ -381,7 +381,7 @@ export default function VendorForm({ site }) {
           </h1>
           <p>
             Introduce your business to{" "}
-            {context?.subsidiaryName || identity.name}. One clear application. A
+            {site === "SERVICES" ? identity.name : context?.subsidiaryName || identity.name}. One clear application. A
             lasting opportunity to work together.
           </p>
           <ol className="vf-steps" aria-label="Registration progress">

@@ -13,7 +13,7 @@ export default async function EventQrPage({ params }) {
     <main className="event-qr-page">
       <section className="event-qr-card">
         <p className="event-qr-brand">ADESA</p>
-        <p className="event-qr-eyebrow">ENERGY · MEDIA · SERVICES</p>
+        <p className="event-qr-eyebrow">ENERGY · MEDIA · SOLUTIONS</p>
         <h1>Play, Connect &amp; Win!</h1>
         <p>Scan to register, choose your game and discover your reward.</p>
         <div className="event-qr-image">
