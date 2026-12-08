@@ -26,7 +26,7 @@ async function api(path, body) {
   if (!response.ok) throw new Error(result.message || "Please try again.");
   return result;
 }
-export default function PublicCareers({ vacancyId, subsidiary = "", siteTheme = "holdings" }) {
+export default function PublicCareers({ vacancyId, subsidiary = "", siteTheme = "holdings", applicationsEnabled = false }) {
   const [vacancies, setVacancies] = useState([]),
     [vacancy, setVacancy] = useState(null),
     [search, setSearch] = useState(""),
@@ -75,9 +75,10 @@ export default function PublicCareers({ vacancyId, subsidiary = "", siteTheme = 
   }, [vacancyId, search, site, subsidiary]);
   const put = (key, value) =>
     setData((current) => ({ ...current, [key]: value }));
+  const applicationsOpen = applicationsEnabled && vacancy?.applications_open === true;
   async function submit(event) {
     event.preventDefault();
-    if (busy) return;
+    if (busy || !applicationsOpen) return;
     setBusy(true);
     setError("");
     try {
@@ -157,10 +158,10 @@ export default function PublicCareers({ vacancyId, subsidiary = "", siteTheme = 
                 {vacancy.subsidiary} · {vacancy.location} ·{" "}
                 {vacancy.employment_type}
               </p>
-              <p>
+              {applicationsOpen && <p>
                 Applications close{" "}
                 {new Date(vacancy.closes_at).toLocaleString()}
-              </p>
+              </p>}
               {[
                 ["description", "About the role"],
                 ["responsibilities", "Responsibilities"],
@@ -183,7 +184,7 @@ export default function PublicCareers({ vacancyId, subsidiary = "", siteTheme = 
                 </p>
               )}
             </article>
-            <form className="careers-form" onSubmit={submit}>
+            {applicationsOpen ? <form className="careers-form" onSubmit={submit}>
               <h3>Your application</h3>
               <p>
                 Fields marked * are required. You do not need to create an
@@ -310,7 +311,7 @@ export default function PublicCareers({ vacancyId, subsidiary = "", siteTheme = 
               <button disabled={busy} type="submit">
                 {busy ? "Submitting securely…" : "Submit application"}
               </button>
-            </form>
+            </form> : <p role="status">Applications are not open yet.</p>}
           </>
         ) : null
       ) : (
@@ -353,7 +354,7 @@ export default function PublicCareers({ vacancyId, subsidiary = "", siteTheme = 
                 </p>
                 <p>Closes {new Date(v.closes_at).toLocaleDateString()}</p>
                 <Link className="careers-apply" href={`/careers/apply/${v.id}`}>
-                  View role and apply <span aria-hidden="true">↗</span>
+                  View role <span aria-hidden="true">↗</span>
                 </Link>
               </article>
             ))}

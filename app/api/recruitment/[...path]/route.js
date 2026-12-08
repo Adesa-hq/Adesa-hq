@@ -20,6 +20,11 @@ async function handler(request, context) {
         { message: "Not found" },
         { status: 404, headers },
       );
+    if (request.method === "POST" && !config.applicationsEnabled)
+      return NextResponse.json(
+        { message: "Applications are not open yet." },
+        { status: 403, headers },
+      );
     if (
       request.method === "POST" &&
       (request.headers.get("origin") !== config.origin ||
